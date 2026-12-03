@@ -246,7 +246,13 @@ APPROVAL_TYPES = {
             _section(8, 'Computed Discharge'),
             _yn('q8_1', '8.1', 'Was the computed discharge discussed? Does the computed discharge record appear reasonable? Are there any odd jumps or drops?'),
             _yn('q8_1_1', '8.1.1', 'Have recent measurements been made that cover the range of computed discharge for the analysis period?', conditional_on='q8_1'),
-            _yn('q8_2', '8.2', 'Are estimates appropriate, consistent, and developed using adequate methods and with due consideration of all available information? Has that information been documented appropriately?'),
+            _yn('q8_2', '8.2', 'Are estimates appropriate, consistent, and developed using adequate methods and with due consideration of all available information? Has that information been documented appropriately?',
+                options=[
+                    {'value': 'no_estimates', 'label': 'No estimates', 'good': True},
+                    {'value': 'yes',          'label': 'Yes',          'good': True},
+                    {'value': 'no',           'label': 'No',           'good': False},
+                    {'value': 'na',           'label': 'N/A',          'good': False},
+                ]),
 
             _section(9, 'Daily Values'),
             _yn('q9_1', '9.1', 'Examine computed daily values for accuracy, completeness and proper use of qualifiers.',
